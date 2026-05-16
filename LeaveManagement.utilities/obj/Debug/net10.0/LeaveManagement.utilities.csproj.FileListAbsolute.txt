@@ -1,0 +1,15 @@
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\bin\Debug\net10.0\LeaveManagement.utilities.deps.json
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\bin\Debug\net10.0\LeaveManagement.utilities.dll
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\bin\Debug\net10.0\LeaveManagement.utilities.pdb
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\bin\Debug\net10.0\LeaveManagement.core.dll
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\bin\Debug\net10.0\LeaveManagement.core.pdb
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.csproj.AssemblyReference.cache
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.GeneratedMSBuildEditorConfig.editorconfig
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.AssemblyInfoInputs.cache
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.AssemblyInfo.cs
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.csproj.CoreCompileInputs.cache
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveMan.92F30C02.Up2Date
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.dll
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\refint\LeaveManagement.utilities.dll
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\LeaveManagement.utilities.pdb
+D:\.netClass\LeaveManagement\LeaveManagement.utilities\obj\Debug\net10.0\ref\LeaveManagement.utilities.dll

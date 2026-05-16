@@ -1,0 +1,109 @@
+﻿@model IEnumerable<LeaveManagement.core.Models.LeaveStatusModel>
+
+@{
+    ViewData["Title"] = "Leave Status";
+}
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-list-ul"></i>
+        Leave Status
+    </h2>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fas fa-info-circle"></i>
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="table-container">
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-id-badge"></i> Employee ID</th>
+                        <th><i class="fas fa-tag"></i> Leave Type</th>
+                        <th><i class="fas fa-calendar-alt"></i> From Date</th>
+                        <th><i class="fas fa-calendar-check"></i> To Date</th>
+                        <th><i class="fas fa-clock"></i> No. of Days</th>
+                        <th><i class="fas fa-info-circle"></i> Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.Employee_ID</strong></td>
+                            <td>
+                                @if (item.Leave_Type_Name == "CL")
+                                {
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-calendar-day"></i> Casual Leave
+                                    </span>
+                                }
+                                else if (item.Leave_Type_Name == "SL")
+                                {
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-heartbeat"></i> Sick Leave
+                                    </span>
+                                }
+                                else if (item.Leave_Type_Name == "EL")
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-umbrella-beach"></i> Earned Leave
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@item.Leave_Type_Name</span>
+                                }
+                            </td>
+                            <td>@Convert.ToDateTime(item.From_Date).ToString("dd MMM yyyy")</td>
+                            <td>@Convert.ToDateTime(item.To_Date).ToString("dd MMM yyyy")</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @item.No_Of_Days day(s)
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle"></i> Approved
+                                    </span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle"></i> Rejected
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-clock"></i> Pending
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" role="alert">
+            <i class="fas fa-inbox fa-2x mb-3"></i>
+            <h5>No Leave Records Found</h5>
+            <p class="mb-0">You haven't applied for any leave yet.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Designation Master";
+}
+
+<link rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/free-jqgrid/css/ui.jqgrid.min.css" />
+
+<link rel="stylesheet"
+      href="~/css/designation.css" />
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-briefcase"></i>
+        Designation Master
+    </h2>
+</div>
+
+<div class="table-container">
+    <table id="designationGrid"></table>
+    <div id="designationPager"></div>
+</div>
+
+<style>
+    /* jqGrid Styling Enhancements */
+    .ui-jqgrid {
+        border: none !important;
+    }
+
+    .ui-jqgrid-view {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .ui-jqgrid-hdiv {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+        border: none !important;
+    }
+
+    .ui-jqgrid-htable thead th {
+        background: transparent !important;
+        color: white !important;
+        font-weight: 600 !important;
+        border: none !important;
+        padding: 12px !important;
+    }
+
+    .ui-jqgrid-btable tr:hover {
+        background-color: #f8fafc !important;
+    }
+
+    .ui-jqgrid-pager {
+        background: white !important;
+        border: none !important;
+        border-top: 1px solid #e2e8f0 !important;
+    }
+
+    .ui-jqgrid .ui-jqgrid-title {
+        display: none;
+    }
+</style>
+
+@section Scripts {
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/free-jqgrid/js/jquery.jqgrid.min.js"></script>
+
+    <script src="~/js/Designation.js"></script>
+
+}

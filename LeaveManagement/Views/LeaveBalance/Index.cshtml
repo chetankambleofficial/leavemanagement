@@ -1,0 +1,86 @@
+﻿@model IEnumerable<LeaveManagement.core.Models.LeaveBalanceModel>
+
+@{
+    ViewData["Title"] = "Leave Balance";
+}
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-balance-scale"></i>
+        Leave Balance
+    </h2>
+</div>
+
+<div class="table-container">
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-id-badge"></i> Employee ID</th>
+                        <th><i class="fas fa-user"></i> Employee Name</th>
+                        <th><i class="fas fa-calendar-day"></i> Casual Leave (CL)</th>
+                        <th><i class="fas fa-heartbeat"></i> Sick Leave (SL)</th>
+                        <th><i class="fas fa-umbrella-beach"></i> Earned Leave (EL)</th>
+                        <th><i class="fas fa-calculator"></i> Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var total = item.CL_Balance + item.SL_Balance + item.EL_Balance;
+                        <tr>
+                            <td><strong>@item.Employee_ID</strong></td>
+                            <td>@item.Employee_Name</td>
+                            <td>
+                                <span class="badge bg-info">
+                                    @item.CL_Balance days
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning">
+                                    @item.SL_Balance days
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">
+                                    @item.EL_Balance days
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @total days
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" role="alert">
+            <i class="fas fa-info-circle fa-2x mb-3"></i>
+            <h5>No Leave Balance Data Available</h5>
+            <p class="mb-0">There are currently no leave balance records to display.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .badge {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .table thead th {
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        vertical-align: middle;
+    }
+</style>

@@ -1,0 +1,254 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Employee Master
+    </title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="/css/Employee.css" />
+
+    <!-- JQUERY UI -->
+
+    <link rel="stylesheet"
+          href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+
+    <!-- FREE JQGRID -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.5/css/ui.jqgrid.min.css" />
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+
+                Employee Master
+
+            </h1>
+
+            <p>
+
+                Manage employee information
+                and organization details.
+
+            </p>
+
+        </div>
+
+        <button class="add-btn"
+                onclick="OpenEmployeeModal()">
+
+            + Add Employee
+
+        </button>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-container">
+
+        <input type="text"
+               id="searchEmployee"
+               placeholder="Search Employee..." />
+
+    </div>
+
+    <!-- GRID -->
+
+    <div class="grid-container">
+
+        <table id="employeeGrid"></table>
+
+        <div id="employeePager"></div>
+
+    </div>
+
+    <!-- MODAL -->
+
+    <div class="modal-overlay"
+         id="employeeModal">
+
+        <div class="employee-modal">
+
+            <!-- MODAL HEADER -->
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+
+                    Add Employee
+
+                </h2>
+
+                <span class="close-modal"
+                      onclick="CloseEmployeeModal()">
+
+                    ×
+
+                </span>
+
+            </div>
+
+            <!-- MODAL BODY -->
+
+            <div class="modal-body">
+
+                <input type="hidden"
+                       id="Employee_ID" />
+
+                <!-- EMPLOYEE NAME -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Employee Name
+
+                    </label>
+
+                    <input type="text"
+                           id="Employee_Name"
+                           placeholder="Enter employee name" />
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Email ID
+
+                    </label>
+
+                    <input type="email"
+                           id="Email_ID"
+                           placeholder="Enter email address" />
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Phone Number
+
+                    </label>
+
+                    <input type="text"
+                           id="Phone"
+                           maxlength="10"
+                           placeholder="Enter phone number" />
+
+                </div>
+
+                <!-- DATE ROW -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Date Of Birth
+
+                        </label>
+
+                        <input type="date"
+                               id="DOB" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Date Of Joining
+
+                        </label>
+
+                        <input type="date"
+                               id="DOJ" />
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button class="save-btn"
+                            onclick="SaveOrUpdateEmployee()">
+
+                        Save Employee
+
+                    </button>
+
+                    <button class="cancel-btn"
+                            onclick="CloseEmployeeModal()">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- SCRIPTS -->
+    <!-- ===================== -->
+    <!-- JQUERY -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- JQUERY UI -->
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <!-- FREE JQGRID -->
+
+    <script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.5/js/jquery.jqgrid.min.js"></script>
+
+    <!-- CUSTOM JS -->
+
+    <script src="/js/Employee.js"></script>
+
+</body>
+
+</html>

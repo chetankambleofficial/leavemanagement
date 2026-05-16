@@ -1,0 +1,314 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    int? roleId = Context.Session.GetInt32("RoleId");
+}
+
+<div class="dashboard-container">
+
+    @if (roleId == 1)
+    {
+        <h2 class="mb-4">
+            <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/Role/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-user-shield"></i>
+                        Role Master
+                    </h4>
+
+                    <p>
+                        Manage roles in the system.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/Designation/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-briefcase"></i>
+                        Designation Master
+                    </h4>
+
+                    <p>
+                        Manage employee designations.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/EmpManagement/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-users"></i>
+                        Employee Master
+                    </h4>
+
+                    <p>
+                        Add and manage employees.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveType/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-list-alt"></i>
+                        Leave Types
+                    </h4>
+
+                    <p>
+                        Manage leave categories.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/ApproveLeave/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-check-circle"></i>
+                        Approve Leave
+                    </h4>
+
+                    <p>
+                        Review and approve leave requests.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveStatus/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-chart-line"></i>
+                        Leave Status
+                    </h4>
+
+                    <p>
+                        View all leave applications.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveBalance/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-balance-scale"></i>
+                        Leave Balance
+                    </h4>
+
+                    <p>
+                        Check employee leave balances.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+    else if (roleId == 2)
+    {
+        <h2 class="mb-4">
+            <i class="fas fa-user-tie"></i> Manager Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/ApproveLeave/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-clock"></i>
+                        Pending Leaves
+                    </h4>
+
+                    <p>
+                        Review employee leave requests.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveStatus/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-users-cog"></i>
+                        Team Leave Status
+                    </h4>
+
+                    <p>
+                        View team leave applications.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/EmpManagement/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-users"></i>
+                        Employees
+                    </h4>
+
+                    <p>
+                        View reporting employees.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/ApplyLeave/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-paper-plane"></i>
+                        Apply Leave
+                    </h4>
+
+                    <p>
+                        Submit your leave request.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveBalance/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-balance-scale"></i>
+                        Leave Balance
+                    </h4>
+
+                    <p>
+                        Check your leave balance.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+    else
+    {
+        <h2 class="mb-4">
+            <i class="fas fa-user"></i> Employee Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/ApplyLeave/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-paper-plane"></i>
+                        Apply Leave
+                    </h4>
+
+                    <p>
+                        Apply for leave requests.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveStatus/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-list-ul"></i>
+                        Leave Status
+                    </h4>
+
+                    <p>
+                        Track your leave applications.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveBalance/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>
+                        <i class="fas fa-balance-scale"></i>
+                        Leave Balance
+                    </h4>
+
+                    <p>
+                        View remaining leave balance.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+</div>

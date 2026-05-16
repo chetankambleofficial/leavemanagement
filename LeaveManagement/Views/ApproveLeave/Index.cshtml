@@ -1,0 +1,131 @@
+﻿@model IEnumerable<LeaveManagement.Core.Models.ApproveLeaveModel>
+
+@{
+    ViewData["Title"] = "Approve Leave";
+}
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-check-circle"></i>
+        Approve Leave Requests
+    </h2>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle"></i>
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="table-container">
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-id-badge"></i> Employee ID</th>
+                        <th><i class="fas fa-calendar-alt"></i> From Date</th>
+                        <th><i class="fas fa-calendar-check"></i> To Date</th>
+                        <th><i class="fas fa-clock"></i> No. of Days</th>
+                        <th><i class="fas fa-info-circle"></i> Status</th>
+                        <th><i class="fas fa-cog"></i> Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.Employee_ID</strong></td>
+                            <td>@item.From_Date.ToString("dd MMM yyyy")</td>
+                            <td>@item.To_Date.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @item.No_Of_Days day(s)
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.IsApproved)
+                                {
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle"></i> Approved
+                                    </span>
+                                }
+                                else if (item.IsRejected)
+                                {
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle"></i> Rejected
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-clock"></i> Pending
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                @if (!item.IsApproved && !item.IsRejected)
+                                {
+                                    <div class="d-flex gap-2">
+                                        <!-- APPROVE -->
+                                        <form asp-action="Approve"
+                                              method="post"
+                                              style="display:inline;">
+
+                                            <input type="hidden"
+                                                   name="leaveId"
+                                                   value="@item.Employee_Leave_Details_ID" />
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm"
+                                                    onclick="return confirm('Are you sure you want to approve this leave request?')">
+                                                <i class="fas fa-check"></i>
+                                                Approve
+                                            </button>
+                                        </form>
+
+                                        <!-- REJECT -->
+                                        <form asp-action="Reject"
+                                              method="post"
+                                              style="display:inline;">
+
+                                            <input type="hidden"
+                                                   name="leaveId"
+                                                   value="@item.Employee_Leave_Details_ID" />
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Are you sure you want to reject this leave request?')">
+                                                <i class="fas fa-times"></i>
+                                                Reject
+                                            </button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        <i class="fas fa-ban"></i> No Actions
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" role="alert">
+            <i class="fas fa-inbox fa-2x mb-3"></i>
+            <h5>No Pending Leave Requests</h5>
+            <p class="mb-0">There are no leave requests waiting for approval at this time.</p>
+        </div>
+    }
+</div>

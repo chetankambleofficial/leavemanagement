@@ -1,0 +1,13 @@
+
+  [
+    {
+      "outputFileName": "wwwroot/js/Role.js",
+      "inputFiles": [ "wwwroot/js/Role.js" ],
+      "minify": {
+        "enabled": true,
+        "renameLocals": true
+      },
+      "sourceMap": false
+    }
+  ]
+
