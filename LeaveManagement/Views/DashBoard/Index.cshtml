@@ -1,0 +1,179 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    int? roleId = Context.Session.GetInt32("RoleId");
+}
+
+<div class="dashboard-container">
+
+    @if (roleId == 1)
+    {
+        <h2 class="mb-4">
+            Admin Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/Role/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Role Master</h4>
+
+                    <p>
+                        Manage roles in the system.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/Designation/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Designation Master</h4>
+
+                    <p>
+                        Manage employee designations.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/EmpManagement/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Employee Master</h4>
+
+                    <p>
+                        Add and manage employees.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveType/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Leave Types</h4>
+
+                    <p>
+                        Manage leave categories.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+    else if (roleId == 2)
+    {
+        <h2 class="mb-4">
+            Manager Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/LeaveApproval/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Pending Leaves</h4>
+
+                    <p>
+                        Review employee leave requests.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/EmpManagement/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Employees</h4>
+
+                    <p>
+                        View reporting employees.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+    else
+    {
+        <h2 class="mb-4">
+            Employee Dashboard
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <a href="/ApplyLeave/Create"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Apply Leave</h4>
+
+                    <p>
+                        Apply for leave requests.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveStatus/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Leave Status</h4>
+
+                    <p>
+                        Track your leave applications.
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a href="/LeaveBalance/Index"
+                   class="card-link">
+
+                <div class="card-box">
+
+                    <h4>Leave Balance</h4>
+
+                    <p>
+                        View remaining leave balance.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+    }
+
+</div>

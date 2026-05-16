@@ -1,0 +1,131 @@
+﻿@model IEnumerable<LeaveManagement.Core.Models.ApproveLeaveModel>
+
+@{
+    ViewData["Title"] = "Approve Leave";
+}
+
+<h2>Approve Leave</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Employee ID</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>No Of Days</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Employee_ID</td>
+
+                    <td>@item.From_Date.ToShortDateString()</td>
+
+                    <td>@item.To_Date.ToShortDateString()</td>
+
+                    <td>@item.No_Of_Days</td>
+
+                    <td>
+                        @if (item.IsApproved)
+                        {
+                            <span class="badge bg-success">
+                                Approved
+                            </span>
+                        }
+                        else if (item.IsRejected)
+                        {
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+
+                        @if (!item.IsApproved && !item.IsRejected)
+                        {
+                            <!-- APPROVE -->
+
+                            <form asp-action="Approve"
+                                  method="post"
+                                  style="display:inline;">
+
+                                <input type="hidden"
+                                       name="leaveId"
+                                       value="@item.Employee_Leave_Details_ID" />
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+
+                                    Approve
+
+                                </button>
+
+                            </form>
+
+                            <!-- REJECT -->
+
+                            <form asp-action="Reject"
+                                  method="post"
+                                  style="display:inline;">
+
+                                <input type="hidden"
+                                       name="leaveId"
+                                       value="@item.Employee_Leave_Details_ID" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+
+                                    Reject
+
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">
+                                No Actions Available
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No Pending Leave Requests
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,75 @@
+﻿@model IEnumerable<LeaveManagement.core.Models.LeaveStatusModel>
+
+@{
+    ViewData["Title"] = "Leave Status";
+}
+
+<h2>Leave Status</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Leave Type</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>No Of Days</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @item.Employee_ID
+                    </td>
+
+                    <td>
+                        @item.Leave_Type_Name
+                    </td>
+
+                    <td>
+                        @Convert.ToDateTime(item.From_Date).ToString("dd-MM-yyyy")
+                    </td>
+
+                    <td>
+                        @Convert.ToDateTime(item.To_Date).ToString("dd-MM-yyyy")
+                    </td>
+
+                    <td>
+                        @item.No_Of_Days
+                    </td>
+
+                    <td>
+                        @item.Status
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No Leave Records Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

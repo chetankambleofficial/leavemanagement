@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Employee Management";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.5/css/ui.jqgrid.min.css" />
+@* <link href="/css/EmpManagement.css" rel="stylesheet" /> *@
+
+<div class="employee-container">
+    <div class="employee-header">
+        <h2>Employee Management</h2>
+        <a asp-controller="EmpManagement" 
+        asp-action="Create" 
+        class="add-btn">
+        + Add Employee
+
+    </a>
+</div>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+
+    </div>
+}
+
+<div class="grid-wrapper"><table id="employeeGrid">
+
+</table><div id="employeePager"></div></div>
+</div><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.5/js/jquery.jqgrid.min.js">
+    </script><script src="~/js/EmpManagement.js"></script>
+ 

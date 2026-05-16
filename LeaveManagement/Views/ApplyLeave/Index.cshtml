@@ -1,0 +1,54 @@
+﻿@model LeaveManagement.core.Models.ApplyLeave
+
+@{
+    ViewData["Title"] = "Apply Leave";
+}
+
+<h2>Apply Leave</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+<form asp-action="Apply" method="post">
+
+    <div class="mb-3">
+        <label>Leave Type</label>
+
+        <select asp-for="LeaveTypeId" class="form-control">
+
+            <option value="">Select Leave Type</option>
+
+            <option value="1">CL</option>
+
+            <option value="2">SL</option>
+
+            <option value="3">EL</option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>From Date</label>
+
+        <input asp-for="FromDate"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>To Date</label>
+
+        <input asp-for="ToDate"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Apply Leave
+    </button>
+
+</form>

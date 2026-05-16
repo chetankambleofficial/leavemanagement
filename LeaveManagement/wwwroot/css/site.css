@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+.custom-navbar {
+    background-color: #0f172a;
+    padding: 12px 20px;
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: #cbd5e1 !important;
+    }
+
+.logout-link {
+    color: #f87171 !important;
+}
+
+.page-content {
+    padding: 30px;
+}
+
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-box {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+    .card-box:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-box h4 {
+        margin-bottom: 10px;
+        color: #0f172a;
+    }
+
+    .card-box p {
+        color: #64748b;
+    }

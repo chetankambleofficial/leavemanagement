@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Libraries/">
+    <Project Path="LeaveManagement.core/LeaveManagement.core.csproj" />
+    <Project Path="LeaveManagement.data/LeaveManagement.data.csproj" />
+    <Project Path="LeaveManagement.utilities/LeaveManagement.utilities.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="LeaveManagement/LeaveManagement.csproj" />
+  </Folder>
+</Solution>

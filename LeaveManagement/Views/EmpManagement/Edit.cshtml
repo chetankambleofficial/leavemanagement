@@ -1,0 +1,75 @@
+﻿@using LeaveManagement.Core.Models
+@model EmployeeManagement
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+@* <link rel="stylesheet" href="/css/EmpManagement.css" /> *@
+<div class="employee-container">
+    <div class="employee-card">
+        <h2 class="form-title">
+            Edit Employee
+
+        </h2><form id="editForm" 
+            asp-controller="EmpManagement" 
+            asp-action="Edit" 
+            method="post">
+        <input type="hidden" asp-for="Employee_ID" /><div class="row">
+        <!-- EMPLOYEE NAME --><div class="col-md-6 mb-3"><label>Employee Name</label><input asp-for="Employee_Name" class="form-control" /></div><!-- EMAIL --><div class="col-md-6 mb-3"><label>Email</label><input asp-for="Email_ID" class="form-control" /></div><!-- PHONE --><div class="col-md-6 mb-3"><label>Phone</label><input asp-for="Phone" class="form-control" /></div><!-- DOB --><div class="col-md-6 mb-3"><label>DOB</label><input asp-for="DOB" type="date" class="form-control" /></div><!-- DOJ --><div class="col-md-6 mb-3"><label>DOJ</label><input asp-for="DOJ" type="date" class="form-control" /></div><!-- USERNAME --><div class="col-md-6 mb-3"><label>Username</label><input asp-for="Username" class="form-control" readonly /></div><!-- ROLE --><div class="col-md-6 mb-3">
+        <label>Role</label><select asp-for="Role_ID" class="form-select">
+        <option value="">
+            -- Select Role --
+        </option>
+        @foreach (var role in ViewBag.Roles)
+        {
+            <option value="@role.Role_ID">
+                @role.Role_Name
+
+            </option>
+        }
+
+    </select>
+</div><!-- DESIGNATION --><div class="col-md-6 mb-3">
+<label>Designation</label><select asp-for="Designation_ID" class="form-select">
+<option value="">
+    -- Select Designation --
+</option>
+@foreach (var des in ViewBag.Designations)
+{
+    <option value="@des.Designation_ID">
+        @des.Designation_Name
+
+    </option>
+}
+
+</select>
+</div><!-- MANAGER --><div class="col-md-6 mb-3">
+<label>Reporting Manager</label><select asp-for="Reporting_To" class="form-select">
+<option value="">
+    -- Select Manager --
+</option>
+@foreach (var manager in ViewBag.Managers)
+{
+    <option value="@manager.Employee_ID">
+        @manager.Employee_Name
+
+    </option>
+}
+
+</select>
+</div>
+</div><div class="btn-area">
+<button type="submit" id="btnUpdate" class="btn btn-primary">
+    Update Employee
+</button><a asp-controller="EmpManagement" asp-action="Index" class="cancel-btn">
+Cancel
+
+</a>
+</div>
+</form>
+</div>
+</div>
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+}
+ 

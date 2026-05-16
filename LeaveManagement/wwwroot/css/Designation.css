@@ -1,0 +1,49 @@
+﻿body {
+    background-color: #f4f6f9;
+}
+
+.page-title {
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.grid-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.ui-jqgrid .ui-jqgrid-caption {
+    background: #0d6efd;
+    color: white;
+    font-size: 18px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.ui-jqgrid .ui-jqgrid-hdiv {
+    background-color: #f8f9fa;
+}
+
+.ui-jqgrid .ui-jqgrid-htable th {
+    text-align: center;
+    font-weight: bold;
+}
+
+.ui-jqgrid tr.jqgrow:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.ui-jqgrid tr.jqgrow:hover {
+    background-color: #eaf3ff;
+}
+
+.ui-jqgrid td {
+    padding: 8px;
+}
+
+.ui-jqgrid .ui-jqgrid-pager {
+    height: 40px;
+}

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<LeaveManagement.core.Models.LeaveBalanceModel>
+
+@{
+    ViewData["Title"] = "Leave Balance";
+}
+
+<h2>Leave Balance</h2>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>CL</th>
+            <th>SL</th>
+            <th>EL</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Employee_ID</td>
+
+                    <td>@item.Employee_Name</td>
+
+                    <td>@item.CL_Balance</td>
+
+                    <td>@item.SL_Balance</td>
+
+                    <td>@item.EL_Balance</td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">
+                    No Data Found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
